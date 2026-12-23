@@ -97,3 +97,15 @@
 .settings-panel .title{font-size:12px;}
 .settings-panel .stats{font-size:10px;}
 .settings-panel>b{margin-top:5px;}
+
+
+/* v1.18.0: keep mobile movement controls unmistakably visible above the game */
+.hud{z-index:100;}
+.hud.overlays-hidden>.controls{display:flex!important;visibility:visible!important;opacity:1!important;}
+.controls{position:fixed!important;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom))!important;z-index:1000!important;display:flex!important;justify-content:space-between;align-items:end;visibility:visible!important;opacity:1!important;pointer-events:none;padding:0 14px!important;}
+.controls .pad,.controls .actions{pointer-events:auto;}
+.controls button{min-width:48px;min-height:48px;border:2px solid #9beeff;background:rgba(4,24,47,.94);color:#fff;font-size:18px;font-weight:900;box-shadow:0 3px 14px #000b,0 0 12px #16bfff55;}
+.controls .actions{grid-template-columns:repeat(2,minmax(62px,76px));}
+.controls .actions button{font-size:11px;letter-spacing:.2px;}
+.controls .pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);}
+@media(max-width:650px){.controls{bottom:max(18px,env(safe-area-inset-bottom))!important;padding:0 10px!important;}.controls .pad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);}.controls .actions{grid-template-columns:repeat(2,64px);}.controls button{min-height:46px;}.controls .actions button{font-size:10px;}}
