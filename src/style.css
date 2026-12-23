@@ -80,5 +80,14 @@
 .settings-panel .howto-menu-button{width:100%;min-height:42px;padding:9px 12px;background:linear-gradient(145deg,#14516d,#0b2942);border-color:#83eaff;color:#f1fcff;font-size:12px}
 .settings-panel .graphics-options button{min-height:42px}
 .howto-button,.graphics-button,.graphics-panel,.panel.help{display:none!important}
-.hud.overlays-hidden>:not(.settings-button):not(.settings-panel):not(.controls):not(.howto-modal){display:none!important}
+ .hud.overlays-hidden>:not(.settings-button):not(.settings-panel):not(.controls):not(.howto-modal):not(.level-bar):not(.title){display:none!important}
 @media(max-width:650px){.settings-button{top:max(8px,env(safe-area-inset-top))!important;right:8px!important}.settings-panel{top:calc(max(8px,env(safe-area-inset-top)) + 52px)!important;right:8px!important;width:min(280px,calc(100vw - 16px))!important}}
+
+/* v1.14.0: always-visible navigation, version and touch-friendly controls */
+.hud.overlays-hidden>.level-bar,.hud.overlays-hidden>.title,.hud.overlays-hidden>.controls{display:flex!important;}
+.hud.overlays-hidden>.title{display:block!important;}
+.controls{z-index:50;pointer-events:none;}
+.pad,.actions{touch-action:none;user-select:none;-webkit-user-select:none;}
+.controls button{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;}
+.level-bar button small{white-space:normal;line-height:1.15;}
+@media(max-width:650px){.level-bar button small{font-size:6.5px;}.controls{padding-left:8px;padding-right:8px;}.pad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,43px);}.actions{grid-template-columns:repeat(2,62px);}.actions button{min-height:43px;font-size:9px;}}
