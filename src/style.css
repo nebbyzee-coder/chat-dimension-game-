@@ -91,3 +91,9 @@
 .controls button{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;}
 .level-bar button small{white-space:normal;line-height:1.15;}
 @media(max-width:650px){.level-bar button small{font-size:6.5px;}.controls{padding-left:8px;padding-right:8px;}.pad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,43px);}.actions{grid-template-columns:repeat(2,62px);}.actions button{min-height:43px;font-size:9px;}}
+
+/* v1.15.0: keep only level navigation and movement controls outside Settings */
+.settings-panel .title,.settings-panel .stats{position:static;inset:auto;display:block;width:100%;margin:0 0 9px;padding:9px 10px;font-size:11px;line-height:1.55;}
+.settings-panel .title{font-size:12px;}
+.settings-panel .stats{font-size:10px;}
+.settings-panel>b{margin-top:5px;}
